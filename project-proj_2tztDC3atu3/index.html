@@ -1,0 +1,133 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfinityX - AI by Kanishk Singhal</title>
+    <meta name="description" content="InfinityX - The advanced AI assistant made by Kanishk Singhal and his team of HR.">
+    <meta name="keywords" content="AI, InfinityX, Kanishk Singhal, Indian AI, Chatbot, Assistant">
+    <meta property="og:title" content="InfinityX - AI by Kanishk Singhal">
+    <meta property="og:description" content="InfinityX - The advanced AI assistant made by Kanishk Singhal and his team of HR.">
+    <meta name="twitter:title" content="InfinityX - AI by Kanishk Singhal">
+    <meta name="twitter:description" content="InfinityX - The advanced AI assistant made by Kanishk Singhal and his team of HR.">
+
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css" rel="stylesheet">
+
+    <!-- Chart.js for any future data viz needs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+    <script>
+        // Save Chart constructor to avoid conflicts
+        const ChartJS = window.Chart;
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer theme {
+        :root {
+            /* Gemini-inspired Dark Theme */
+            --bg-dark: #131314;       /* Main background */
+            --bg-sidebar: #1e1f20;    /* Sidebar/Surface */
+            --bg-input: #1e1f20;      /* Input pill background */
+            --primary-color: #4da6ff; /* Light Blue accent */
+            --text-primary: #e3e3e3;  /* Main text */
+            --text-secondary: #c4c7c5; /* Secondary text */
+            --border-color: #444746;
+        }
+    }
+
+    @layer base {
+        body {
+            @apply bg-[var(--bg-dark)] text-[var(--text-primary)] font-sans antialiased;
+        }
+    }
+
+    @layer components {
+        .btn-primary {
+            @apply bg-[#2c2c2c] hover:bg-[#3c3c3c] text-[var(--text-primary)] font-medium py-2 px-4 rounded-full transition-colors duration-200 flex items-center justify-center gap-2 text-sm;
+        }
+        .btn-ghost {
+            @apply hover:bg-[#333537] text-[var(--text-secondary)] py-2 px-3 rounded-full transition-colors duration-200 flex items-center gap-2;
+        }
+        .card {
+            @apply bg-[#1e1f20] hover:bg-[#333537] rounded-xl p-4 transition-all cursor-pointer h-full flex flex-col justify-between;
+        }
+        .gemini-input {
+            @apply bg-[var(--bg-input)] text-[var(--text-primary)] rounded-full px-6 py-4 w-full focus:outline-none resize-none overflow-hidden;
+        }
+        
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #444746;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5e5e5e;
+        }
+    }
+    
+    /* Animation for typing effect */
+    @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+    }
+    .cursor-blink {
+        animation: blink 1s infinite;
+    }
+
+    /* Markdown content styling */
+    .markdown-content p {
+        margin-bottom: 1em;
+    }
+    .markdown-content p:last-child {
+        margin-bottom: 0;
+    }
+    .markdown-content pre {
+        background-color: #1e1f20;
+        padding: 1em;
+        border-radius: 0.5em;
+        overflow-x: auto;
+        margin: 1em 0;
+        border: 1px solid #333;
+    }
+    .markdown-content code {
+        font-family: monospace;
+        background-color: #2d2d2d;
+        padding: 0.2em 0.4em;
+        border-radius: 0.25em;
+    }
+    .markdown-content pre code {
+        background-color: transparent;
+        padding: 0;
+    }
+    </style>
+    <link rel="icon" href="https://app.trickle.so/storage/public/images/usr_17a68f4758000001/218b3b51-4640-418f-87a7-ba71aca45703.png">
+    <meta property="og:image" content="https://app.trickle.so/storage/public/images/usr_17a68f4758000001/b63c02f7-138f-4b91-8bee-cc5959f3ce52.png">
+    <meta name="twitter:image" content="https://app.trickle.so/storage/public/images/usr_17a68f4758000001/b63c02f7-138f-4b91-8bee-cc5959f3ce52.png">
+</head>
+
+<body>
+    <div id="root"></div>
+
+    <!-- App Scripts -->
+    <script type="text/babel" src="utils/codeTemplates.js"></script>
+    <script type="text/babel" src="utils/chatHelpers.js"></script>
+    <script type="text/babel" src="components/Modals.js"></script>
+    <script type="text/babel" src="components/Sidebar.js"></script>
+    <script type="text/babel" src="components/MessageBubble.js"></script>
+    <script type="text/babel" src="components/WelcomeScreen.js"></script>
+    <script type="text/babel" src="components/ChatInterface.js"></script>
+    <script type="text/babel" src="app.js"></script>
+
+</body>
+
+</html>
